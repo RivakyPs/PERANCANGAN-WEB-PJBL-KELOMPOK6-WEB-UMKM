@@ -1,0 +1,36 @@
+import "./header.js";
+import {products,bundles,rupiah} from "./data.js";
+import {renderDetail,renderCart,renderCheckout} from "./store.js";
+
+const grid=document.querySelector("#product-grid");
+const bundleRoot=document.querySelector("#bundle-cards");
+const modalRoot=document.querySelector("#modal-root");
+let cart=JSON.parse(localStorage.getItem("rivaky-cart")||"[]");
+let activeProduct=null;
+const save=()=>{localStorage.setItem("rivaky-cart",JSON.stringify(cart));updateCount()};
+function updateCount(){const el=document.querySelector("#cart-count");if(el)el.textContent=cart.reduce((s,i)=>s+i.qty,0)}
+function renderProducts(){
+ grid.innerHTML=products.map(p=>`<article class="product-card"><img src="${p.image}" alt="${p.name}"><div class="product-content"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${rupiah(p.price)} – ${rupiah(p.max)}</div><button class="button primary" data-product="${p.id}">Tambah ke Keranjang</button></div></article>`).join("");
+ grid.querySelectorAll("[data-product]").forEach(b=>b.onclick=()=>openDetail(b.dataset.product));
+}
+function renderBundles(){
+ bundleRoot.innerHTML=bundles.map(b=>`<article class="bundle-card"><h3>${b.name}</h3><p>${b.desc}</p><div class="price">${rupiah(b.price)}</div><button class="button primary" data-bundle="${b.id}">Pilih Paket</button></article>`).join("");
+ bundleRoot.querySelectorAll("[data-bundle]").forEach(b=>b.onclick=()=>{const item=bundles.find(x=>x.id===b.dataset.bundle);cart.push({id:item.id,name:item.name,desc:item.desc,price:item.price,qty:1,image:"assets/hampers-group.webp",variant:"Paket",size:"Bundling"});save();openCart()});
+}
+function openDetail(id){activeProduct=products.find(p=>p.id===id);renderDetail(modalRoot,activeProduct,addToCart)}
+function addToCart(p,variant,size,qty,note){const price=p.sizes.find(s=>s[0]===size)?.[1]||p.price;const key=[p.id,variant,size,note].join("|");const found=cart.find(i=>i.key===key);if(found)found.qty+=qty;else cart.push({key,id:p.id,name:p.name,desc:p.desc,price,qty,image:p.image,variant,size,note});save();modalRoot.innerHTML="";document.body.classList.remove("modal-open")}
+function openCart(){renderCart(modalRoot,cart,{update:next=>{cart=next;save();openCart()},checkout:()=>renderCheckout(modalRoot,cart,finishOrder),close:()=>{modalRoot.innerHTML="";document.body.classList.remove("modal-open")}})}
+function finishOrder(formData){
+ const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ const code="RVK-2026-"+String(Math.floor(10000+Math.random()*89999));
+ const payment=formData.payment;
+ modalRoot.innerHTML=`<div class="overlay"><section class="payment-card"><div class="success-mark">✓</div><p class="eyebrow">RIVAKY • CHECKOUT</p><h2>Konfirmasi Pembayaran</h2><p>Pastikan detail pesanan dan pembayaranmu sudah benar.</p><div class="receipt"><div class="receipt-row"><span>Kode Pesanan</span><b>${code}</b></div><div class="receipt-row"><span>Total Pembayaran</span><b>${rupiah(total)}</b></div><div class="receipt-row"><span>Metode Pembayaran</span><b>${payment}</b></div><div class="receipt-row"><span>Status</span><b style="color:#b58b4d">Menunggu konfirmasi</b></div></div><p><b>Sebelum melanjutkan</b><br>Pastikan kamu sudah melakukan pembayaran sesuai nominal. Admin akan memeriksa pembayaran sebelum pesanan diproses.</p><button class="button primary" id="paid">Saya Sudah Membayar</button><button class="button outline" id="back">Kembali ke Pesanan</button></section></div>`;
+ modalRoot.querySelector("#back").onclick=()=>renderCheckout(modalRoot,cart,finishOrder);
+ modalRoot.querySelector("#paid").onclick=()=>{
+  modalRoot.innerHTML=`<div class="overlay"><section class="payment-card"><div class="success-mark">✓</div><p class="eyebrow">RIVAKY • PAYMENT</p><h2>Pembayaran Berhasil!</h2><p>Terima kasih! Pembayaranmu sudah kami terima.</p><div class="receipt"><div class="receipt-row"><span>Kode Pesanan</span><b>${code}</b></div><div class="receipt-row"><span>Total Dibayar</span><b style="color:#28754f">${rupiah(total)}</b></div><div class="receipt-row"><span>Status</span><b style="color:#28754f">LUNAS • ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</b></div></div><h3>Simpan bukti pembayaranmu</h3><button class="button primary" onclick="window.print()">▣ Cetak Struk</button><button class="button primary" id="send-wa" style="background:#287b53">◉ Kirim Struk ke WhatsApp Pemilik</button><p>Struk digital juga tersimpan pada detail pesanan.</p><button class="button outline" id="done">Kembali ke Beranda</button></section></div>`;
+  modalRoot.querySelector("#done").onclick=()=>{cart=[];save();modalRoot.innerHTML="";document.body.classList.remove("modal-open")};
+  modalRoot.querySelector("#send-wa").onclick=()=>alert("Isi nomor WhatsApp admin pada js/config.js untuk mengaktifkan pengiriman.");
+ };
+}
+window.openCart=openCart;
+renderProducts();renderBundles();updateCount();
