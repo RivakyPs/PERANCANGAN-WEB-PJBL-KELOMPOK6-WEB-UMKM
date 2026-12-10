@@ -3,12 +3,10 @@
    ========================================= */
 header.site-header {
     height: 84px;
-    background: var(--cream, #fbf3e8); 
+    background: var(--cream); 
     display: flex;
     align-items: center;
     border-bottom: 1px solid #eee2d2;
-    
-    /* MENGGUNAKAN FIXED AGAR DIJAMIN MENEMPEL */
     position: fixed; 
     top: 0;
     left: 0;
@@ -20,10 +18,10 @@ header.site-header {
 .nav-wrap {
     width: min(1200px, calc(100% - 64px));
     margin: auto;
-    display: flex; /* Kembali ke flexbox agar tidak melar */
+    display: flex;
     align-items: center;
-    justify-content: space-between; /* Mendorong logo ke kiri, keranjang ke kanan */
-    position: relative; /* Wajib agar menu tengah bisa diposisikan absolute */
+    justify-content: space-between;
+    position: relative;
 }
 
 /* =========================================
@@ -37,29 +35,27 @@ header.site-header {
 }
 
 /* =========================================
-   3. NAVIGATION LINKS (TRIK TENGAH)
+   3. NAVIGATION LINKS
    ========================================= */
 .nav-links {
-    /* Trik menaruh menu tepat di tengah */
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    
     display: flex;
     align-items: center;
-    gap: 42px;
+    gap: var(--space-32); /* Menggunakan space-32 */
     font-weight: 800;
 }
 
 .nav-links a {
     font-size: 15px;
-    color: #3a2216; /* Warna teks gelap agar pasti terlihat */
+    color: var(--dark);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: var(--brown, #6b4226); 
+    color: var(--brown); 
 }
 
 /* =========================================
@@ -68,14 +64,14 @@ header.site-header {
 .cart-link {
     width: 48px;
     height: 48px;
-    flex-shrink: 0; /* Mencegah tombol mengecil atau melar */
+    flex-shrink: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--brown, #6b4226); 
+    background: var(--brown); 
     display: grid;
     place-items: center;
     cursor: pointer;
-    padding: 10px;
+    padding: var(--space-8); /* Menggunakan space-8 */
     transition: transform 0.2s ease;
 }
 
@@ -95,28 +91,27 @@ header.site-header {
 @media (max-width: 700px) {
     header.site-header {
         height: auto;
-        padding-top: 10px;
+        padding-top: var(--space-12);
     }
 
     .nav-wrap {
         width: calc(100% - 32px);
-        flex-wrap: wrap; /* Agar menu bisa turun ke bawah di HP */
-        padding: 10px 0;
+        flex-wrap: wrap;
+        padding: var(--space-12) 0;
     }
     
     .brand img {
         width: 175px;
     }
     
-    /* RESET POSISI MENU UNTUK MOBILE */
     .nav-links {
-        position: static; /* Kembalikan ke posisi normal */
-        transform: none;  /* Hapus trik tengah */
-        order: 3;         /* Pindahkan menu ke urutan paling bawah */
+        position: static;
+        transform: none;
+        order: 3;
         width: 100%;
         justify-content: space-between;
-        gap: 8px;
-        padding: 12px 0 4px;
+        gap: var(--space-8);
+        padding: var(--space-12) 0 var(--space-4);
     }
     
     .nav-links a {

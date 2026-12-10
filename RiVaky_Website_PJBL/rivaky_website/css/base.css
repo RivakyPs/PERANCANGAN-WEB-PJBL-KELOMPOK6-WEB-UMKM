@@ -15,20 +15,26 @@
     --gold: #d9a066;
     --white: #fff;
     
-    /* Radius Bawaan Foto */
-    --radius-photo-card: 16px;
-    --radius-photo-feature: 20px;
-    --radius-photo-hero: 30px;
-    --radius-photo-thumb: 10px;
-    --radius-avatar: 50%;
-
-    /* Sistem Radius Standar (BARU) */
+    /* Radius */
     --radius-4: 4px;
     --radius-8: 8px;
     --radius-12: 12px;
     --radius-16: 16px;
     --radius-24: 24px;
     --radius-32: 32px;
+    --radius-photo-card: 16px;
+    --radius-photo-feature: 20px;
+    --radius-photo-hero: 30px;
+    --radius-photo-thumb: 10px;
+    --radius-avatar: 50%;
+
+    /* SISTEM SPACING (GAP/PADDING/MARGIN) */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
 }
 
 /* =========================================
@@ -40,7 +46,7 @@ html {
 
 body {
     margin: 0;
-    padding-top: 84px; /* Jarak untuk navbar fixed */
+    padding-top: 84px; 
     background: var(--cream);
     color: var(--dark);
     font-family: "Nunito", Arial, sans-serif;
@@ -56,7 +62,7 @@ h1, h2, h3 {
 p {
     color: var(--muted);
     line-height: 1.55;
-    margin: 8px 0;
+    margin: var(--space-8) 0;
 }
 
 a {
@@ -72,7 +78,6 @@ a {
     margin: auto;
 }
 
-/* --- Page Hero (Judul Halaman) --- */
 .page-hero {
     background: var(--sand);
     padding: 42px 0 55px;
@@ -84,15 +89,14 @@ a {
 
 .page-hero p {
     font-size: 17px;
-    margin-top: 8px;
+    margin-top: var(--space-8);
 }
 
-/* --- Typography Helpers --- */
 .eyebrow {
     font-size: 13px;
     font-weight: 800;
     color: var(--brown);
-    margin: 0 0 28px;
+    margin: 0 0 var(--space-24);
 }
 
 .center {
@@ -107,7 +111,7 @@ a {
 .section-subtitle {
     text-align: center;
     font-size: 16px;
-    margin: 10px 0 34px;
+    margin: var(--space-12) 0 var(--space-32);
 }
 
 /* --- Buttons --- */
@@ -116,9 +120,8 @@ a {
     align-items: center;
     justify-content: center;
     border: 0;
-    /* Menggunakan variabel radius-24 */
-    border-radius: var(--radius-24, 24px); 
-    padding: 13px 24px;
+    border-radius: var(--radius-24); 
+    padding: var(--space-12) var(--space-24);
     font: 800 15px "Nunito", sans-serif;
     cursor: pointer;
     transition: .2s;
@@ -146,7 +149,7 @@ a {
 footer {
     background: var(--dark);
     color: var(--sand);
-    padding: 25px 0;
+    padding: var(--space-24) 0;
 }
 
 .footer-inner {
@@ -180,7 +183,7 @@ footer {
         font-size: 29px;
     }
     .footer-inner {
-        gap: 12px;
+        gap: var(--space-12);
         flex-direction: column;
         align-items: flex-start;
     }

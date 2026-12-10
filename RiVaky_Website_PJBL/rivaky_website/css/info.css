@@ -1,46 +1,38 @@
-/* =========================================
-   HALAMAN INFO / CARA PESAN
-   ========================================= */
-
 .info-page {
     padding: 38px 0 40px;
 }
 
-/* --- KARTU LANGKAH (Steps) --- */
 .steps-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-bottom: 48px;
+    gap: var(--space-24); /* Menggunakan space-24 */
+    margin-bottom: var(--space-32);
 }
 
 .step {
     background: #ffffff;
-    padding: 24px;
+    padding: var(--space-24); /* Menggunakan space-24 */
     display: flex;
-    gap: 16px;
-    /* Menggunakan radius 16px untuk kartu */
-    border-radius: var(--radius-16, 16px); 
+    gap: var(--space-16); /* Menggunakan space-16 */
+    border-radius: var(--radius-16); 
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     border: 1px solid #e3d2bd;
 }
 
-/* Angka bulat di dalam kartu (1, 2, 3...) */
 .step b {
     flex: 0 0 40px;
     height: 40px;
-    /* Menggunakan 50% agar tetap bulat sempurna */
     border-radius: 50%; 
     display: grid;
     place-items: center;
-    background: var(--gold, #d7a467);
-    color: var(--dark, #3c2115);
+    background: var(--gold);
+    color: var(--dark);
     font-size: 17px;
 }
 
 .step h3 {
     font-size: 18px;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
     font-family: "Playfair Display", Georgia, serif;
     color: var(--dark);
 }
@@ -52,38 +44,35 @@
     line-height: 1.55;
 }
 
-/* --- KETENTUAN PEMESANAN (Rules) --- */
 .rules {
     background: var(--sand);
-    padding: 28px;
-    margin-top: 34px;
-    /* Menggunakan radius 24px untuk kontainer besar */
-    border-radius: var(--radius-24, 24px); 
+    padding: var(--space-32); /* Menggunakan space-32 */
+    margin-top: var(--space-32);
+    border-radius: var(--radius-24); 
 }
 
 .rules > h3 {
-    font: 700 15px "Nunito", sans-serif; /* Mengganti DM Sans agar seragam dengan base.css */
+    font: 700 15px "Nunito", sans-serif;
     color: var(--brown);
-    margin-bottom: 22px;
+    margin-bottom: var(--space-24);
     margin-top: 0;
 }
 
 .rules-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: var(--space-24); /* Menggunakan space-24 */
 }
 
 .rules-grid article {
     background: #fff;
-    padding: 22px;
+    padding: var(--space-24); /* Menggunakan space-24 */
     min-height: 150px;
-    /* Menggunakan radius 12px untuk kartu di dalam */
-    border-radius: var(--radius-12, 12px); 
+    border-radius: var(--radius-12); 
 }
 
 .rules-grid h4, .contact-card h4 {
-    margin: 0 0 12px;
+    margin: 0 0 var(--space-12);
     font-size: 14px;
     color: var(--brown);
 }
@@ -92,56 +81,50 @@
     font: 700 25px "Playfair Display", Georgia, serif;
     color: var(--brown);
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
 }
 
 .rules-grid p {
     font-size: 13px;
-    margin: 8px 0;
+    margin: var(--space-8) 0;
     color: var(--muted);
 }
-
-/* =========================================
-   HALAMAN KONTAK (Contact)
-   ========================================= */
 
 .contact-layout {
     display: grid;
     grid-template-columns: 1fr 1.1fr;
-    gap: 58px;
+    gap: var(--space-32); /* Menggunakan space-32 */
     padding: 56px 0 34px;
 }
 
 .contact-card {
     background: #fff;
-    padding: 30px;
+    padding: var(--space-32); /* Menggunakan space-32 */
     min-height: 320px;
-    /* Menggunakan radius 16px untuk kartu kontak */
-    border-radius: var(--radius-16, 16px); 
+    border-radius: var(--radius-16); 
 }
 
 .contact-card h2 {
     font-size: 25px;
-    margin-bottom: 24px;
+    margin-bottom: var(--space-24);
     font-family: "Playfair Display", Georgia, serif;
 }
 
 .contact-card h4 {
-    margin-top: 30px;
+    margin-top: var(--space-32);
     color: var(--brown);
 }
 
 .profile {
     display: flex;
-    gap: 30px;
+    gap: var(--space-32); /* Menggunakan space-32 */
     align-items: flex-start;
 }
 
 .avatar {
     width: 155px;
     height: 155px;
-    /* Menggunakan variabel radius avatar bawaan (50%) */
-    border-radius: var(--radius-avatar, 50%); 
+    border-radius: var(--radius-avatar); 
     object-fit: cover;
     display: block;
     flex: 0 0 auto;
@@ -150,8 +133,7 @@
 .map-placeholder {
     height: 42px;
     background: var(--sand);
-    /* Menggunakan radius 8px untuk elemen kecil */
-    border-radius: var(--radius-8, 8px); 
+    border-radius: var(--radius-8); 
 }
 
 .whatsapp {
@@ -163,27 +145,22 @@
     color: var(--muted);
 }
 
-/* =========================================
-   RESPONSIVE (MOBILE)
-   ========================================= */
 @media (max-width: 760px) {
     .steps-grid, 
     .rules-grid, 
     .contact-layout {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: var(--space-16); /* Menggunakan space-16 */
     }
     
     .step {
-        padding: 18px;
-        /* Opsional: bisa diperkecil jadi 12px di HP jika terasa terlalu bulat */
-        border-radius: var(--radius-12, 12px); 
+        padding: var(--space-16);
+        border-radius: var(--radius-12); 
     }
     
     .rules {
-        padding: 20px;
-        /* Di HP, kontainer utama bisa diturunkan radiusnya */
-        border-radius: var(--radius-16, 16px); 
+        padding: var(--space-24);
+        border-radius: var(--radius-16); 
     }
     
     .profile {
@@ -191,6 +168,6 @@
     }
     
     .contact-layout {
-        padding-top: 28px;
+        padding-top: var(--space-32);
     }
 }
