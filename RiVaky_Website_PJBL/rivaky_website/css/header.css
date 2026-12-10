@@ -20,9 +20,10 @@ header.site-header {
 .nav-wrap {
     width: min(1200px, calc(100% - 64px));
     margin: auto;
-    display: flex;
+    display: flex; /* Kembali ke flexbox agar tidak melar */
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-between; /* Mendorong logo ke kiri, keranjang ke kanan */
+    position: relative; /* Wajib agar menu tengah bisa diposisikan absolute */
 }
 
 /* =========================================
@@ -36,9 +37,14 @@ header.site-header {
 }
 
 /* =========================================
-   3. NAVIGATION LINKS
+   3. NAVIGATION LINKS (TRIK TENGAH)
    ========================================= */
 .nav-links {
+    /* Trik menaruh menu tepat di tengah */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    
     display: flex;
     align-items: center;
     gap: 42px;
@@ -62,6 +68,7 @@ header.site-header {
 .cart-link {
     width: 48px;
     height: 48px;
+    flex-shrink: 0; /* Mencegah tombol mengecil atau melar */
     border: 0;
     border-radius: 50%;
     background: var(--brown, #6b4226); 
@@ -93,7 +100,7 @@ header.site-header {
 
     .nav-wrap {
         width: calc(100% - 32px);
-        flex-wrap: wrap;
+        flex-wrap: wrap; /* Agar menu bisa turun ke bawah di HP */
         padding: 10px 0;
     }
     
@@ -101,8 +108,11 @@ header.site-header {
         width: 175px;
     }
     
+    /* RESET POSISI MENU UNTUK MOBILE */
     .nav-links {
-        order: 3;
+        position: static; /* Kembalikan ke posisi normal */
+        transform: none;  /* Hapus trik tengah */
+        order: 3;         /* Pindahkan menu ke urutan paling bawah */
         width: 100%;
         justify-content: space-between;
         gap: 8px;
