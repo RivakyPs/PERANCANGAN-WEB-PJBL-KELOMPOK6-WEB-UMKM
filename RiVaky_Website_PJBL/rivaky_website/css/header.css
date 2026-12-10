@@ -57,6 +57,14 @@ header.site-header{
     object-fit:contain
 }
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;    
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
 @media(max-width:700px){
     header.site-header{
         height:auto
