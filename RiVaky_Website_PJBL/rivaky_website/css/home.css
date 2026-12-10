@@ -53,7 +53,7 @@
     position:relative;
     z-index:1;
     border-radius:var(--radius-photo-hero);
-    overflow:hidden
+    overflow-x: clip;
 }
 
 .hero-shadow{
@@ -98,7 +98,7 @@
 .home-product{
     background:#fff;border:1px solid #e3d2bd;
     border-radius:16px;
-    overflow:hidden
+    overflow-x: clip;
 }
 
 .home-product img{

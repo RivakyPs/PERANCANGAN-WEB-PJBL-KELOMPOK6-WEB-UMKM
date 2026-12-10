@@ -23,6 +23,7 @@ html{
 
 body{
     margin:0;
+    padding-top: 84px;
     background:var(--cream);
     color:var(--dark);
     font-family:"Nunito",Arial,sans-serif;
