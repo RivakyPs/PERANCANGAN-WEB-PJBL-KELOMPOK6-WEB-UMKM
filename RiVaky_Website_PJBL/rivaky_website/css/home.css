@@ -201,6 +201,12 @@
     border: 1px solid #e3d2bd;
     border-radius: var(--radius-16);
     padding: var(--space-16);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bundle-cards article:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
 .bundle-cards h3 {
