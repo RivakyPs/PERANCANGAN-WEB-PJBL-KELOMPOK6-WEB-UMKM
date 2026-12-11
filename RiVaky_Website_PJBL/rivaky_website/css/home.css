@@ -280,7 +280,7 @@
 @media(max-width: 600px) {
     .hero-grid { grid-template-columns: 1fr; padding: 38px 0; }
     .hero-copy h1 { font-size: 36px; }
-    .hero-visual { height: 260px; }
+    .hero-visual { height: auto; }
     .trust-line { font-size: 12px; gap: var(--space-12); }
     .benefit-grid { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
     .benefit-grid h3 { font-size: 15px; }
