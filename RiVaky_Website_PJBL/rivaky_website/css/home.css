@@ -1,7 +1,7 @@
 .home-hero {
     background: var(--sand);
-    /* Hapus min-height: 650px, ganti dengan padding atas-bawah */
-    padding: var(--space-32) 0; 
+    /* (32px dikali 2) ditambah 16px = 80px */
+    padding: calc((var(--space-32) * 2) + var(--space-16)) 0; 
 }
 
 .hero-grid {
@@ -290,6 +290,7 @@
 }
 
 @media(max-width: 600px) {
+    .home-hero { padding: calc(var(--space-24) + var(--space-12)) 0; 
     .hero-grid { grid-template-columns: 1fr; padding: 38px 0; }
     .hero-copy h1 { font-size: 36px; }
     .hero-visual { height: auto; }
