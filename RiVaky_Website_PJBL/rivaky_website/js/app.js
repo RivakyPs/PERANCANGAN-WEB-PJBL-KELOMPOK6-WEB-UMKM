@@ -1,6 +1,3 @@
-import "./header.js";
-import {products,bundles,rupiah} from "./data.js";
-import {renderDetail,renderCart,renderCheckout} from "./store.js";
 
 const grid=document.querySelector("#product-grid");
 const bundleRoot=document.querySelector("#bundle-cards");
@@ -29,7 +26,26 @@ function finishOrder(formData){
  modalRoot.querySelector("#paid").onclick=()=>{
   modalRoot.innerHTML=`<div class="overlay"><section class="payment-card"><div class="success-mark">✓</div><p class="eyebrow">RIVAKY • PAYMENT</p><h2>Pembayaran Berhasil!</h2><p>Terima kasih! Pembayaranmu sudah kami terima.</p><div class="receipt"><div class="receipt-row"><span>Kode Pesanan</span><b>${code}</b></div><div class="receipt-row"><span>Total Dibayar</span><b style="color:#28754f">${rupiah(total)}</b></div><div class="receipt-row"><span>Status</span><b style="color:#28754f">LUNAS • ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</b></div></div><h3>Simpan bukti pembayaranmu</h3><button class="button primary" onclick="window.print()">▣ Cetak Struk</button><button class="button primary" id="send-wa" style="background:#287b53">◉ Kirim Struk ke WhatsApp Pemilik</button><p>Struk digital juga tersimpan pada detail pesanan.</p><button class="button outline" id="done">Kembali ke Beranda</button></section></div>`;
   modalRoot.querySelector("#done").onclick=()=>{cart=[];save();modalRoot.innerHTML="";document.body.classList.remove("modal-open")};
-  modalRoot.querySelector("#send-wa").onclick=()=>alert("Isi nomor WhatsApp admin pada js/config.js untuk mengaktifkan pengiriman.");
+  modalRoot.querySelector("#send-wa").onclick=()=>{
+   const customerName=formData.name||"-";
+   const customerPhone=formData.phone||"-";
+   const orderItems=cart.map((item,index)=>`${index+1}. ${item.name} (${item.variant||"-"}, ${item.size||"Paket"}) x${item.qty} — ${rupiah(item.price*item.qty)}`).join("\n");
+   const message=[
+    `Halo ${STORE_NAME}, saya ingin mengonfirmasi pesanan.`,
+    `Kode pesanan: ${code}`,
+    `Nama: ${customerName}`,
+    `No. WhatsApp: ${customerPhone}`,
+    `Tanggal pengambilan/pengantaran: ${formData.date||"-"}`,
+    `Metode pengantaran: ${formData.delivery||"-"}`,
+    `Alamat: ${formData.address||"-"}`,
+    `Metode pembayaran: ${formData.payment||payment}`,
+    "Detail pesanan:",
+    orderItems,
+    `Total: ${rupiah(total)}`
+   ].join("\n");
+   const whatsappUrl=`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`;
+   window.open(whatsappUrl,"_blank","noopener,noreferrer");
+  };
  };
 }
 window.openCart=openCart;
