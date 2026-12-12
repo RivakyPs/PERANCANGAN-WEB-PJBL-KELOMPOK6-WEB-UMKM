@@ -1,0 +1,16 @@
+/* Perbaikan posisi header dashboard RiVaky */
+body.admin-body {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.admin-main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.admin-topbar {
+    margin-top: 0 !important;
+    position: relative;
+    top: 0;
+}

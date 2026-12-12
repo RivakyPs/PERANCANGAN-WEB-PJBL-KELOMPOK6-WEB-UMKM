@@ -46,7 +46,7 @@ body.admin-body{
     background:var(--brown);
     color:white
 }
-    
+
 .admin-account{
     margin-top:auto;
     padding:14px;
@@ -224,3 +224,93 @@ td,th{
         .shortcut-grid{grid-template-columns:1fr 1fr}
         .admin-content>h2{font-size:25px}
     }
+.admin-topbar span{text-align:right;line-height:1.4;background:transparent;color:var(--dark);padding:0}.admin-topbar span small{color:var(--muted)}
+.admin-content>p{color:var(--muted);margin:0 0 22px}.admin-content .metric-grid{margin:18px 0 22px}.admin-content .panel h3{margin-bottom:16px}
+.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.admin-form label{display:grid;gap:6px;font-weight:800;color:var(--brown);font-size:13px}.admin-form input,.admin-form textarea,.admin-content select{width:100%;padding:11px 12px;border:1px solid #cdbba7;border-radius:9px;background:#fff;color:#35251c;font:600 14px Nunito}.admin-form textarea{min-height:76px;resize:vertical}.admin-form button,.form-actions{align-self:end}.form-actions{display:flex;gap:10px;align-items:center}.small-btn{border:0;border-radius:8px;padding:8px 12px;background:#efe3d2;color:#573a2b;font-weight:800;cursor:pointer}.small-btn.danger{background:#f8e7e4;color:#a53f35}.payment-toggle{display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid #e3d2bd;border-radius:10px;margin:10px 0;background:#fbf5eb;font-weight:800}.payment-toggle input{width:18px;height:18px}
+@media(max-width:700px){.admin-form{grid-template-columns:1fr}}
+
+
+/* Konsistensi tombol pada form Produk & Harga */
+.admin-content .form-actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:8px;
+}
+.admin-content .form-actions button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    padding:12px 24px;
+    border-radius:24px;
+    font:800 15px "Nunito",sans-serif;
+    line-height:1.2;
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.admin-content .form-actions button:hover{
+    transform:translateY(-1px);
+}
+.admin-content .form-actions button[type="submit"]{
+    background:var(--brown);
+    border:1px solid var(--brown);
+    color:#fff;
+}
+.admin-content .form-actions button#cancel-edit{
+    background:var(--cream);
+    border:1px solid #e3d2bd;
+    color:var(--brown);
+}
+.admin-content .form-actions button#cancel-edit:hover{
+    background:#eadfce;
+}
+
+
+/* Admin page: remove global storefront offset */
+body.admin-body { padding-top: 0 !important; margin: 0 !important; }
+body.admin-body .admin-main { padding-top: 0 !important; margin-top: 0 !important; }
+body.admin-body .admin-topbar { margin: 0 !important; min-height: 80px; }
+
+/* Orders toolbar and filter buttons */
+.admin-content .orders-section { margin-top: 30px; }
+.admin-content .orders-section > h2 { font-size: 27px; margin: 0 0 16px; }
+.admin-content .orders-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:0 0 14px; }
+.admin-content .order-filters { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.admin-content .order-filters .filter-btn,
+.admin-content .orders-toolbar .manual-order-btn {
+ appearance:none; border:1px solid #e3d2bd; border-radius:9px; background:#fff; color:var(--brown);
+ padding:9px 15px; min-height:38px; font:800 13px "Nunito",sans-serif; line-height:1.2; cursor:pointer; transition:.2s ease;
+}
+.admin-content .order-filters .filter-btn:hover { background:var(--sand); }
+.admin-content .order-filters .filter-btn.active { background:var(--brown); border-color:var(--brown); color:#fff; }
+.admin-content .orders-toolbar .manual-order-btn { background:var(--brown); border-color:var(--brown); color:#fff; }
+.admin-content .orders-toolbar .manual-order-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+.admin-content .orders-table { padding:16px 18px; }
+.admin-content .orders-table table { min-width:850px; }
+.admin-content .order-actions { white-space:nowrap; }
+.admin-content .order-actions button, .admin-content .manual-actions button { border:0; border-radius:8px; padding:8px 12px; margin:2px; font:800 12px "Nunito",sans-serif; cursor:pointer; }
+.admin-content .accept-btn { background:#e1efe3; color:#28643b; }
+.admin-content .reject-btn { background:#f8e5e2; color:#a33d35; }
+.admin-content .detail-btn { background:var(--sand); color:var(--brown); }
+.admin-content .status-pill { display:inline-block; border-radius:20px; padding:5px 9px; font-size:11px; font-weight:800; }
+.admin-content .status-pill.waiting { background:#fff0d8; color:#94601c; }
+.admin-content .status-pill.processing { background:#e4edf8; color:#315b88; }
+.admin-content .status-pill.done { background:#e1efe3; color:#28643b; }
+.admin-content .status-pill.rejected { background:#f8e5e2; color:#a33d35; }
+.admin-content .empty-orders { text-align:center; padding:28px 12px; color:var(--muted); }
+.admin-content .manual-order-form { margin:0 0 16px; }
+.admin-content .manual-order-form h3 { margin-bottom:16px; }
+.admin-content .manual-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.admin-content .manual-fields label { display:grid; gap:6px; color:var(--brown); font-size:13px; font-weight:800; }
+.admin-content .manual-fields input { width:100%; padding:10px 11px; border:1px solid #cdbba7; border-radius:8px; font:600 14px "Nunito",sans-serif; }
+.admin-content .manual-actions { display:flex; gap:8px; margin-top:14px; }
+@media(max-width:850px) { .admin-content .manual-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) {
+ .admin-content .orders-toolbar { align-items:stretch; }
+ .admin-content .order-filters { width:100%; }
+ .admin-content .orders-toolbar .manual-order-btn { align-self:flex-start; }
+ .admin-content .manual-fields { grid-template-columns:1fr; }
+}

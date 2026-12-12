@@ -21,6 +21,10 @@ function finishOrder(formData){
  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
  const code="RVK-2026-"+String(Math.floor(10000+Math.random()*89999));
  const payment=formData.payment;
+ // Simpan pesanan agar muncul di dashboard admin pada browser/origin yang sama.
+ const savedOrders=(()=>{try{return JSON.parse(localStorage.getItem("rivaky-orders")||"[]")}catch{return []}})();
+ savedOrders.unshift({id:"order-"+Date.now(),code,customer:formData.name||"-",customerName:formData.name||"-",phone:formData.phone||"-",date:formData.date||"-",delivery:formData.delivery||"-",address:formData.address||"",payment,items:cart.map(i=>({...i})),total,status:"Pesanan Baru",createdAt:new Date().toISOString()});
+ localStorage.setItem("rivaky-orders",JSON.stringify(savedOrders));
  modalRoot.innerHTML=`<div class="overlay"><section class="payment-card"><div class="success-mark">✓</div><p class="eyebrow">RIVAKY • CHECKOUT</p><h2>Konfirmasi Pembayaran</h2><p>Pastikan detail pesanan dan pembayaranmu sudah benar.</p><div class="receipt"><div class="receipt-row"><span>Kode Pesanan</span><b>${code}</b></div><div class="receipt-row"><span>Total Pembayaran</span><b>${rupiah(total)}</b></div><div class="receipt-row"><span>Metode Pembayaran</span><b>${payment}</b></div><div class="receipt-row"><span>Status</span><b style="color:#b58b4d">Menunggu konfirmasi</b></div></div><p><b>Sebelum melanjutkan</b><br>Pastikan kamu sudah melakukan pembayaran sesuai nominal. Admin akan memeriksa pembayaran sebelum pesanan diproses.</p><button class="button primary" id="paid">Saya Sudah Membayar</button><button class="button outline" id="back">Kembali ke Pesanan</button></section></div>`;
  modalRoot.querySelector("#back").onclick=()=>renderCheckout(modalRoot,cart,finishOrder);
  modalRoot.querySelector("#paid").onclick=()=>{
