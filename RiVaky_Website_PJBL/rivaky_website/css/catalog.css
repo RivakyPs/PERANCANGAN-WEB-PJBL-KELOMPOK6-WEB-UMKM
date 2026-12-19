@@ -258,12 +258,8 @@
     .product-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    .bundle-stage > img {
-        height: 300px;
-    }
-    .bundle-cards {
-        margin-top: -40px;
-    }
+    .bundle-stage > img { height: 90px; margin-bottom: -36px; }
+    .bundle-cards { gap: var(--space-16); }
 }
 
 @media (max-width: 560px) {
@@ -287,14 +283,7 @@
     .price {
         font-size: 12px;
     }
-    .bundle-cards {
-        grid-template-columns: 1fr;
-        margin: var(--space-12) auto; /* was 10px auto */
-    }
-    .bundle-stage > img {
-        height: 210px;
-    }
-    .bundle-section h2 {
-        font-size: 24px;
-    }
+    .bundle-stage > img { height: 70px; margin-bottom: -24px; }
+    .bundle-cards { grid-template-columns: 1fr; margin: 0 auto; }
+    .bundle-section h2 { font-size: 24px; }
 }
