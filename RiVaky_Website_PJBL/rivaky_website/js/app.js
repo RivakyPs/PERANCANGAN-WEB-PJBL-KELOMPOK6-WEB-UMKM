@@ -10,9 +10,96 @@ function renderProducts(){
  grid.innerHTML=products.map(p=>`<article class="product-card"><img src="${p.image}" alt="${p.name}"><div class="product-content"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${rupiah(p.price)} – ${rupiah(p.max)}</div><button class="button primary" data-product="${p.id}">Tambah ke Keranjang</button></div></article>`).join("");
  grid.querySelectorAll("[data-product]").forEach(b=>b.onclick=()=>openDetail(b.dataset.product));
 }
-function renderBundles(){
- bundleRoot.innerHTML=bundles.map(b=>`<article class="bundle-card"><h3>${b.name}</h3><p>${b.desc}</p><div class="price">${rupiah(b.price)}</div><button class="button primary" data-bundle="${b.id}">Pilih Paket</button></article>`).join("");
- bundleRoot.querySelectorAll("[data-bundle]").forEach(b=>b.onclick=()=>{const item=bundles.find(x=>x.id===b.dataset.bundle);cart.push({id:item.id,name:item.name,desc:item.desc,price:item.price,qty:1,image:"assets/hampers-group.webp",variant:"Paket",size:"Bundling"});save();openCart()});
+function renderBundles() {
+  if (!bundleRoot) return;
+  bundleRoot.innerHTML = bundles.map(b => `
+    <article class="bundle-card">
+      <div class="bundle-media">
+        <img src="${b.image}" alt="${b.name}">
+        ${b.bestSeller ? `
+          <div class="best-seller-badge" aria-label="Best Seller">
+            <span class="ribbon"></span>
+            <span class="seal">BEST<br>SELLER</span>
+          </div>
+        ` : ""}
+        <span class="bundle-pill">${b.badge}</span>
+      </div>
+      <div class="bundle-body">
+        <div class="bundle-title-row">
+          <h3>${b.name}</h3>
+          <span class="bundle-sub">${b.desc}</span>
+        </div>
+        <ul class="bundle-list">
+          ${b.items.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+        <div class="bundle-price">${rupiah(b.price)}</div>
+        <button class="button primary bundle-btn" data-bundle="${b.id}">Lihat Detail</button>
+      </div>
+    </article>
+  `).join("");
+
+  bundleRoot.querySelectorAll("[data-bundle]").forEach(btn => {
+    btn.onclick = () => openBundleDetail(btn.dataset.bundle);
+  });
+}
+
+function openBundleDetail(id) {
+  const item = bundles.find(x => x.id === id);
+  if (!item) return;
+  document.body.classList.add("modal-open");
+  modalRoot.innerHTML = `
+    <div class="overlay">
+      <section class="modal">
+        <button class="close" aria-label="Tutup">×</button>
+        <h2>Detail Paket Bundling</h2>
+        <div class="detail-layout">
+          <img class="detail-photo" src="${item.image}" alt="${item.name}">
+          <div class="detail-copy">
+            <h3>${item.name}</h3>
+            <p>${item.desc} — ${item.badge}</p>
+            <div class="starting-price">${rupiah(item.price)}</div>
+            <label class="field-label">Isi paket:</label>
+            <ul class="bundle-list" style="margin-bottom:16px">
+              ${item.items.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+            <label class="field-label">Jumlah paket</label>
+            <div class="quantity">
+              <button id="b-minus">−</button>
+              <span id="b-qty">1</span>
+              <button id="b-plus">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="button primary" id="b-add">Masukkan ke Keranjang</button>
+          <button class="button outline" id="b-buy">Pesan Sekarang</button>
+        </div>
+      </section>
+    </div>`;
+
+  let qty = 1;
+  const close = () => { modalRoot.innerHTML = ""; document.body.classList.remove("modal-open"); };
+  modalRoot.querySelector(".close").onclick = close;
+  modalRoot.querySelector("#b-minus").onclick = () => { qty = Math.max(1, qty - 1); modalRoot.querySelector("#b-qty").textContent = qty; };
+  modalRoot.querySelector("#b-plus").onclick = () => { qty++; modalRoot.querySelector("#b-qty").textContent = qty; };
+
+  const addBundle = () => {
+    cart.push({
+      id: item.id,
+      name: item.name,
+      desc: item.desc,
+      price: item.price,
+      qty,
+      image: item.image,
+      variant: "Paket Bundling",
+      size: item.badge
+    });
+    save();
+    close();
+  };
+
+  modalRoot.querySelector("#b-add").onclick = addBundle;
+  modalRoot.querySelector("#b-buy").onclick = () => { addBundle(); openCart(); };
 }
 function openDetail(id){activeProduct=products.find(p=>p.id===id);renderDetail(modalRoot,activeProduct,addToCart)}
 function addToCart(p,variant,size,qty,note){const price=p.sizes.find(s=>s[0]===size)?.[1]||p.price;const key=[p.id,variant,size,note].join("|");const found=cart.find(i=>i.key===key);if(found)found.qty+=qty;else cart.push({key,id:p.id,name:p.name,desc:p.desc,price,qty,image:p.image,variant,size,note});save();modalRoot.innerHTML="";document.body.classList.remove("modal-open")}
