@@ -477,4 +477,7 @@
     .bundle-cards { grid-template-columns: 1fr; }
     .how-grid { grid-template-columns: 1fr 1fr; }
     .contact-strip { align-items: flex-start; flex-direction: column; }
+    .bundle-top-decor { height: 90px; margin-bottom: -30px; }
+    .bundle-top-decor img { max-height: 110px; }
+    .bundle-cards { grid-template-columns: 1fr; gap: var(--space-16); }
 }
