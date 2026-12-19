@@ -6,5 +6,52 @@ const defaultProducts=[
 {id:"almond-crispy",name:"Almond Crispy",desc:"Kue kering almond dengan tekstur tipis yang renyah dan garing.",price:50000,max:90000,image:"assets/products/almond-crispy.webp",variants:["Original"],sizes:[["250 gram",50000],["500 gram",70000],["1 kilogram",90000]]},
 ];
 const products=(()=>{try{return JSON.parse(localStorage.getItem("rivaky-products"))||defaultProducts}catch{return defaultProducts}})();
-const bundles=[{id:"keluarga",name:"Paket Keluarga",desc:"3 toples pilihan",price:350000},{id:"silaturahmi",name:"Paket Silaturahmi",desc:"5 toples pilihan",price:575000},{id:"premium",name:"Paket Premium",desc:"8 toples pilihan",price:900000}];
+const bundles = [
+  {
+    id: "keluarga",
+    name: "Paket Keluarga",
+    desc: "3 toples pilihan",
+    badge: "3 Jars | Ukuran 1 L",
+    price: 350000,
+    image: "assets/bundles/paket-keluarga.webp",
+    bestSeller: false,
+    items: [
+      "Nastar Wijsman Premium (1L)",
+      "Sagu Keju Lumer (1L)",
+      "Brownies Cookies Almond (1L)"
+    ]
+  },
+  {
+    id: "silaturahmi",
+    name: "Paket Silaturahmi",
+    desc: "5 toples pilihan",
+    badge: "5 Jars | Ukuran 1 L",
+    price: 575000,
+    image: "assets/bundles/paket-silaturahmi.webp",
+    bestSeller: true,
+    items: [
+      "Nastar Wijsman Premium (1L)",
+      "Sagu Keju Lumer (1L)",
+      "Brownies Cookies Almond (1L)",
+      "Almond London (1L)",
+      "Almond Crisp (1L)"
+    ]
+  },
+  {
+    id: "premium",
+    name: "Paket Premium",
+    desc: "8 toples pilihan",
+    badge: "8 Jars | Ukuran 1 L",
+    price: 900000,
+    image: "assets/bundles/paket-premium.webp",
+    bestSeller: false,
+    items: [
+      "2x Nastar Wijsman Premium (1L)",
+      "2x Sagu Keju Lumer (1L)",
+      "2x Brownies Cookies Almond (1L)",
+      "1x Almond London (1L)",
+      "1x Almond Crisp (1L)"
+    ]
+  }
+];
 const rupiah=n=>"Rp "+Number(n).toLocaleString("id-ID");
